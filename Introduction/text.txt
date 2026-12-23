@@ -1,0 +1,126 @@
+Act as a Senior DevSecOps Engineer, GitHub Repository Auditor, and Cloud Security Specialist.
+
+Perform a comprehensive security audit of the GitHub repository provided below. The audit must cover ALL available branches, not just the default or main branch.
+
+GitHub Repository URL: [PASTE GITHUB REPOSITORY URL]
+
+1. Secret and credential discovery
+
+Scan every branch and identify potentially exposed sensitive information, including:
+
+User IDs, usernames, email IDs and passwords.
+Database usernames, passwords and connection strings.
+AWS Access Key IDs, Secret Access Keys and session tokens.
+Azure Client IDs, Client Secrets, Tenant IDs and Storage Account Keys.
+Azure connection strings and SAS tokens.
+GCP service account credentials and API keys.
+GitHub Personal Access Tokens and OAuth tokens.
+SSH private keys and certificates.
+API keys, application secrets and authentication tokens.
+Hardcoded environment variables and credentials in configuration files.
+Credentials inside source code, scripts, YAML, JSON, XML, properties, Dockerfiles and Terraform files.
+Secrets accidentally committed in previous Git history.
+Check all file types and directories across every branch.
+
+Important security requirements:
+
+Do not print complete passwords, private keys, tokens or secret values in the report.
+Mask sensitive values and display only a short identifying prefix/suffix where safe.
+Provide the file path, branch name and line number for each finding.
+Classify findings as Critical, High, Medium or Low.
+Identify whether a finding is confirmed or requires manual validation.
+Do not attempt to authenticate using discovered credentials or access external systems.
+2. Complete branch inventory
+
+Collect details for every repository branch, including:
+
+
+Field	Required information
+Branch name	Full branch name
+Branch creator	Creator, where GitHub metadata is available
+Latest contributor	Name of last committer
+Last commit ID	Latest commit SHA
+Last updated date	Latest commit date
+Latest commit message	Description of latest code change
+Files modified	Files changed in latest commit
+Branch status	Active, stale or protected, where available
+Release merge status	Merged or not merged into release branch
+Do not assume the last committer is the branch creator. Clearly distinguish between verified creator information and unavailable information.
+
+3. Release branch merge analysis
+
+Identify the release branch (for example, release, release/* or the configured production release branch).
+
+For every other branch:
+
+Check whether the branch has been merged into the release branch.
+Identify the merge commit SHA, if available.
+Provide the merge date.
+Identify branches that are not merged.
+Identify branches containing commits missing from the release branch.
+Identify branches with conflicts or potential integration issues.
+Distinguish between fully merged, partially merged and not merged branches.
+Use Git ancestry and commit comparisons rather than relying only on branch names or GitHub pull request labels.
+
+4. Latest code change analysis
+
+For every branch, provide:
+
+Latest commit details.
+Commit author and committer.
+Commit timestamp.
+Commit message.
+Files added, modified and deleted.
+Summary of the latest code changes.
+Any security-sensitive changes introduced.
+5. Historical secret exposure
+
+Check Git history across all accessible branches for previously committed secrets, even if those secrets have subsequently been deleted from the latest code.
+
+Report:
+
+First detected commit.
+Last detected commit.
+Branches containing the historical exposure.
+Whether the secret remains present in current code.
+Recommended remediation, including credential rotation and history cleanup where appropriate.
+6. Final audit report
+
+Generate the following reports:
+
+Report A – Security Findings | Branch | Secret category | File path | Line number | Severity | Validation status |
+
+Report B – Branch Inventory | Branch | Creator | Last contributor | Last updated | Latest commit | Latest change summary |
+
+Report C – Release Merge Status | Branch | Release branch | Merge status | Missing commits | Merge commit |
+
+Report D – Critical Security Summary
+
+Total potential secret findings.
+Critical and high-severity findings.
+Branches containing exposed credentials.
+Historical secrets detected.
+Credentials requiring immediate rotation.
+Recommended remediation actions.
+7. Recommendations
+
+Provide actionable recommendations for:
+
+Removing hardcoded credentials.
+Rotating exposed AWS/Azure credentials.
+Configuring GitHub secret scanning and push protection.
+Implementing GitHub Actions security checks.
+Introducing pre-commit secret scanning.
+Enforcing branch protection rules.
+Preventing secrets from being committed in future.
+Final instructions
+
+Do not skip any accessible branch.
+Do not limit the audit to the latest commit.
+Include historical Git commits in the security assessment.
+Do not expose actual secret values in the output.
+Clearly mention inaccessible branches or permission limitations.
+Do not fabricate branch creators, commit details or merge status.
+Provide evidence-based results with commit IDs and file references.
+Export the final results in CSV or Excel format if supported.
+The objective is to obtain a complete repository-wide security and branch governance assessment.
